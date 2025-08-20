@@ -1,0 +1,55 @@
+<div class="deposit-header">
+  <h2>{{ 'DEPOSITS' | translate }}</h2>
+  <a class="add-btn" routerLink="/deposit/add">
+    <i class="fas fa-plus"></i> {{ 'ADD_DEPOSIT' | translate }}
+  </a>
+</div>
+
+<div class="filter-section">
+  <label>{{ 'FILTER_BY_CLIENT' | translate }}:</label>
+  <select [(ngModel)]="selectedClientId" (change)="filterByClient()">
+    <option [ngValue]="null">{{ 'ALL_CLIENTS' | translate }}</option>
+    <option *ngFor="let client of clients" [ngValue]="client.id">{{client.name}}</option>
+  </select>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>{{ 'CLIENT_NAME' | translate }}</th>
+      <th>{{ 'DATE_TIME' | translate }}</th>
+      <th>{{ 'DEPOSIT_AMOUNT' | translate }}</th>
+      <th>{{ 'NOTE' | translate }}</th>
+      <th>{{ 'ACTIONS' | translate }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let deposit of filteredDeposits">
+      <td>{{deposit.clientName}}</td>
+      <td>{{deposit.formattedDate}}</td>
+
+      <!-- Inline editing for amount -->
+      <td *ngIf="!deposit.isEditing">₹{{deposit.amount}}</td>
+      <td *ngIf="deposit.isEditing">
+        <input type="number" [(ngModel)]="deposit.tempAmount">
+      </td>
+
+      <!-- Inline editing for note -->
+      <td *ngIf="!deposit.isEditing">{{deposit.note}}</td>
+      <td *ngIf="deposit.isEditing">
+        <input type="text" [(ngModel)]="deposit.tempNote">
+      </td>
+
+      <!-- Action buttons -->
+      <td>
+        <!-- Show Edit & Delete only if NOT editing -->
+        <button *ngIf="!deposit.isEditing" (click)="editDeposit(deposit)">{{ 'EDIT' | translate }}</button>
+        <button *ngIf="!deposit.isEditing" (click)="deleteDeposit(deposit)">{{ 'DELETE' | translate }}</button>
+
+        <!-- Show Submit & Discard only when editing -->
+        <button *ngIf="deposit.isEditing" (click)="submitEdit(deposit)">{{ 'SUBMIT' | translate }}</button>
+        <button *ngIf="deposit.isEditing" (click)="discardChanges(deposit)">{{ 'DISCARD' | translate }}</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

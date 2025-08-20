@@ -1,0 +1,51 @@
+<div class="page">
+  <h2>{{ 'ADD_SUPPLIER_PAGE_TITLE' | translate }}</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card">
+
+    <div class="grid">
+
+      <!-- Date & Time (IST) -->
+      <label>
+        <span>{{ 'DATE_TIME_IST' | translate }}</span>
+        <input type="datetime-local" formControlName="datetimeIST" />
+        <small *ngIf="form.controls.datetimeIST.touched && form.controls.datetimeIST.invalid">
+          {{ 'DATE_TIME_REQUIRED' | translate }}
+        </small>
+      </label>
+
+      <!-- Supplier Name -->
+      <label>
+        <span>{{ 'SUPPLIER_NAME' | translate }}</span>
+        <input type="text" formControlName="name" placeholder="{{ 'SUPPLIER_NAME_PLACEHOLDER' | translate }}" />
+        <small *ngIf="form.controls.name.touched && form.controls.name.invalid">
+          {{ 'SUPPLIER_NAME_REQUIRED' | translate }}
+        </small>
+      </label>
+
+      <!-- Contact Number -->
+      <label>
+        <span>{{ 'CONTACT_NO' | translate }}</span>
+        <input type="tel" formControlName="contactNo" placeholder="{{ 'CONTACT_PLACEHOLDER' | translate }}" />
+        <small *ngIf="form.controls.contactNo.touched && form.controls.contactNo.invalid">
+          {{ 'CONTACT_INVALID' | translate }}
+        </small>
+      </label>
+
+      <!-- Location -->
+      <label>
+        <span>{{ 'LOCATION' | translate }}</span>
+        <input type="text" formControlName="location" placeholder="{{ 'LOCATION_PLACEHOLDER' | translate }}" />
+        <small *ngIf="form.controls.location.touched && form.controls.location.invalid">
+          {{ 'LOCATION_REQUIRED' | translate }}
+        </small>
+      </label>
+
+    </div>
+
+    <!-- Submit Button -->
+    <button class="btn" type="submit" [disabled]="form.invalid || submitting">
+      {{ submitting ? ('SAVING' | translate) : ('SUBMIT' | translate) }}
+    </button>
+
+  </form>
+</div>

@@ -1,0 +1,24 @@
+<div class="form-container">
+  <h2>{{ 'ADD_DEPOSIT' | translate }}</h2>
+  <form (ngSubmit)="saveDeposit()">
+
+    <label>{{ 'CLIENT' | translate }}</label>
+    <select [(ngModel)]="selectedClientId" name="client" required>
+      <option value="" disabled>{{ 'SELECT_CLIENT' | translate }}</option>
+      <option *ngFor="let client of clients" [value]="client.id">{{ client.name }}</option>
+    </select>
+
+    <label>{{ 'DEPOSIT_DATE' | translate }}</label>
+    <input type="datetime-local" [(ngModel)]="depositDate" name="depositDate" required />
+
+    <label>{{ 'DEPOSIT_AMOUNT' | translate }}</label>
+    <input type="number" [(ngModel)]="amount" name="amount" required>
+
+    <label>{{ 'NOTE' | translate }}</label>
+    <textarea [(ngModel)]="note" name="note" rows="3"></textarea>
+
+    <button type="submit">{{ 'SAVE' | translate }}</button>
+    <button type="button" (click)="cancel()">{{ 'CANCEL' | translate }}</button>
+
+  </form>
+</div>

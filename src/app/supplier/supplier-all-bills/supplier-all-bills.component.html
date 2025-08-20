@@ -1,0 +1,81 @@
+<div class="view-bills-container">
+  <h2>{{ 'VIEW_SUPPLIER_BILLS' | translate }}</h2>
+
+  <!-- Filters -->
+  <div class="filters-container"
+    style="display:flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; margin-bottom: 20px;">
+
+    <div class="filter-group">
+      <label for="supplierSelect">{{ 'SUPPLIER' | translate }}</label>
+      <select id="supplierSelect" [(ngModel)]="selectedSupplierId" (change)="fetchBills()">
+        <option [ngValue]="null">{{ 'ALL_SUPPLIERS' | translate }}</option>
+        <option *ngFor="let supplier of suppliers" [ngValue]="supplier.id">{{ supplier.name }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="startDate">{{ 'START_DATE' | translate }}</label>
+      <input id="startDate" type="date" [(ngModel)]="startDate" (change)="fetchBills()" />
+    </div>
+
+    <div class="filter-group">
+      <label for="endDate">{{ 'END_DATE' | translate }}</label>
+      <input id="endDate" type="date" [(ngModel)]="endDate" (change)="fetchBills()" />
+    </div>
+
+    <div class="filter-group" style="flex:1; min-width:200px;">
+      <label for="searchBox">{{ 'SEARCH' | translate }}</label>
+      <input id="searchBox" type="text" placeholder="{{ 'SEARCH_SUPPLIER' | translate }}" [(ngModel)]="searchText"
+        (input)="onSearchChange()" />
+    </div>
+
+    <div class="filter-actions">
+      <button>{{ 'RESET' | translate }}</button>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" style="display:flex; gap:10px; margin-top:20px; align-items:center;"
+    *ngIf="filteredBills.length > 0">
+
+    <button (click)="prevPage()" [disabled]="page === 0">{{ 'PREV' | translate }}</button>
+    <span>{{ page + 1 }} / {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="page === totalPages - 1">{{ 'NEXT' | translate }}</button>
+  </div>
+
+  <!-- No Data -->
+  <div *ngIf="filteredBills.length === 0" class="no-data">
+    {{ 'NO_BILLS_FOUND' | translate }}
+  </div>
+
+  <!-- Grouped Bills -->
+  <div *ngFor="let date of groupedDates" class="date-group" style="margin-bottom: 20px;">
+    <h3>{{ date }}</h3>
+
+    <div class="bill-entry" *ngFor="let bill of groupedBills[date]"
+      style="border-bottom: 1px solid #ddd; padding: 10px 0;">
+      <div class="entry-row" style="display:flex; flex-wrap: wrap; gap: 15px; align-items: center;">
+
+        <div><strong>{{ 'DATE_TIME' | translate }}:</strong> {{ bill.dateTime | date:'dd MMM yyyy, hh:mm a' }}</div>
+        <div><strong>{{ 'SUPPLIER' | translate }}:</strong> {{ bill.supplierName }}</div>
+
+        <div *ngIf="!bill.isEditing"><strong>{{ 'AMOUNT' | translate }}:</strong> ₹{{ bill.amount }}</div>
+        <div *ngIf="bill.isEditing">
+          <label>{{ 'AMOUNT' | translate }}:</label>
+          <input type="number" [(ngModel)]="bill.amount" />
+        </div>
+
+        <div><strong>{{ 'TYPE' | translate }}:</strong> {{ bill.type | titlecase }}</div>
+
+        <div class="entry-actions" style="margin-left:auto; display:flex; gap:5px;">
+          <button *ngIf="!bill.isEditing" (click)="editBill(bill)">{{ 'EDIT' | translate }}</button>
+          <button *ngIf="!bill.isEditing" (click)="deleteBill(bill)">{{ 'DELETE' | translate }}</button>
+
+          <button *ngIf="bill.isEditing" (click)="submitEdit(bill)">{{ 'SUBMIT' | translate }}</button>
+          <button *ngIf="bill.isEditing" (click)="discardEdit(bill)">{{ 'DISCARD' | translate }}</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

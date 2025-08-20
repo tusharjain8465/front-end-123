@@ -1,0 +1,78 @@
+<div class="send-pdf-container">
+  <h2>📄 {{ 'GENERATE_SALES_REPORT' | translate }}</h2>
+
+  <!-- Form -->
+  <form (ngSubmit)="onSubmit()" class="pdf-form">
+
+    <!-- Client -->
+    <div class="form-group">
+      <label>{{ 'SELECT_CLIENT' | translate }}</label>
+      <select [(ngModel)]="filters.client" name="client">
+        <option value="">{{ '-- ' + ('ALL_CLIENTS' | translate) + ' --' }}</option>
+        <option *ngFor="let client of clients" [value]="client.id">{{ client.name }}</option>
+      </select>
+    </div>
+
+    <!-- Date Range -->
+    <div class="form-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="filters.useDateRange" name="useDateRange">
+        {{ 'USE_DATE_RANGE' | translate }}
+      </label>
+      <div *ngIf="filters.useDateRange">
+        <label>{{ 'START_DATE' | translate }}</label>
+        <input type="date" [(ngModel)]="filters.startDate" name="startDate">
+
+        <label>{{ 'END_DATE' | translate }}</label>
+        <input type="date" [(ngModel)]="filters.endDate" name="endDate">
+      </div>
+    </div>
+
+    <!-- Days -->
+    <div class="form-group" *ngIf="!filters.useDateRange">
+      <label>{{ 'DAYS' | translate }}</label>
+      <input type="number" [(ngModel)]="filters.days" name="days" min="0">
+    </div>
+
+    <!-- Deposit -->
+    <div class="form-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="filters.useDeposit" name="useDeposit">
+        {{ 'INCLUDE_DEPOSIT' | translate }}
+      </label>
+      <div *ngIf="filters.useDeposit">
+        <label>{{ 'DEPOSIT_AMOUNT' | translate }}</label>
+        <input type="number" [(ngModel)]="filters.depositAmount" name="depositAmount">
+
+        <label>{{ 'DEPOSIT_DATE_TIME' | translate }}</label>
+        <input type="datetime-local" [(ngModel)]="filters.depositDatetime" name="depositDatetime">
+      </div>
+    </div>
+
+    <!-- Old Balance -->
+    <div class="form-group">
+      <label>{{ 'OLD_BALANCE' | translate }}</label>
+      <input type="number" [(ngModel)]="filters.oldBalance" name="oldBalance">
+    </div>
+
+    <!-- Generate Button -->
+    <button type="submit" [disabled]="isGenerating">
+      {{ isGenerating ? ('GENERATING' | translate) : ('GENERATE_PDF' | translate) }}
+    </button>
+  </form>
+
+  <!-- Toast -->
+  <div *ngIf="toastMsg" class="toast">{{ toastMsg }}</div>
+
+  <!-- Buttons ABOVE Preview -->
+  <div class="download-btn-container" *ngIf="previewUrl">
+    <button (click)="downloadPDF()">{{ 'DOWNLOAD_PDF' | translate }}</button>
+    <button class="whatsapp-btn" (click)="sendToWhatsApp()">{{ 'SEND_ON_WHATSAPP' | translate }}</button>
+  </div>
+
+  <!-- PDF Preview -->
+  <div class="preview" *ngIf="previewUrl">
+    <h3>{{ 'PREVIEW' | translate }}</h3>
+    <iframe [src]="previewUrl" width="100%" height="500px"></iframe>
+  </div>
+</div>

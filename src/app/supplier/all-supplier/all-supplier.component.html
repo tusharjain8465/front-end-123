@@ -1,0 +1,73 @@
+<div class="all-suppliers-container">
+    <h2>{{ 'ALL_SUPPLIERS' | translate }}</h2>
+
+    <!-- Loading -->
+    <div *ngIf="loading">{{ 'LOADING' | translate }}...</div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <!-- Supplier Table -->
+    <table *ngIf="!loading && suppliers.length > 0" class="supplier-table">
+        <thead>
+            <tr>
+                <th>{{ 'ID' | translate }}</th>
+                <th>{{ 'NAME' | translate }}</th>
+                <th>{{ 'CONTACT_NO' | translate }}</th>
+                <th>{{ 'LOCATION' | translate }}</th>
+                <th>{{ 'DATE_TIME_IST' | translate }}</th>
+                <th>{{ 'ACTIONS' | translate }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let supplier of suppliers">
+                <td>{{ supplier.id }}</td>
+
+                <!-- Editable fields -->
+                <td>
+                    <input *ngIf="supplier.isEditing" [(ngModel)]="supplier.name" />
+                    <span *ngIf="!supplier.isEditing">{{ supplier.name }}</span>
+                </td>
+
+                <td>
+                    <input *ngIf="supplier.isEditing" [(ngModel)]="supplier.contactNo" />
+                    <span *ngIf="!supplier.isEditing">{{ supplier.contactNo }}</span>
+                </td>
+
+                <td>
+                    <input *ngIf="supplier.isEditing" [(ngModel)]="supplier.location" />
+                    <span *ngIf="!supplier.isEditing">{{ supplier.location }}</span>
+                </td>
+
+                <td>{{ supplier.datetimeIST | date:'yyyy-MM-dd HH:mm' }}</td>
+
+                <!-- Actions -->
+                <td>
+                    <!-- Show Edit when not editing -->
+                    <button *ngIf="!supplier.isEditing" (click)="enableEdit(supplier)">
+                        {{ 'EDIT' | translate }}
+                    </button>
+
+                    <!-- Show Save + Cancel while editing -->
+                    <button *ngIf="supplier.isEditing" (click)="saveEdit(supplier)">
+                        {{ 'SUBMIT' | translate }}
+                    </button>
+                    <button *ngIf="supplier.isEditing" (click)="cancelEdit()">
+                        {{ 'DISCARD' | translate }}
+                    </button>
+
+                    <!-- Show Delete only when not editing -->
+                    <button *ngIf="!supplier.isEditing" (click)="deleteSupplier(supplier.id)">
+                        {{ 'DELETE' | translate }}
+                    </button>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- No suppliers -->
+    <div *ngIf="!loading && suppliers.length === 0">
+        {{ 'NO_SUPPLIERS_FOUND' | translate }}
+    </div>
+</div>

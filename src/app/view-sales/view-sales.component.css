@@ -1,0 +1,257 @@
+/* View Sales – White + Dark Blue Theme */
+.view-sales-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 16px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #222;
+  overflow-x: hidden;
+}
+
+.view-sales-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #0d47a1; /* dark blue */
+}
+
+/* Filters + Pagination */
+.filters-pagination-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  flex: 1;
+}
+
+.filter-group label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #0d47a1; /* dark blue */
+}
+
+.filter-group select,
+.filter-group input[type="date"],
+.filter-group input[type="text"] {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #0d47a1;
+  background: #ffffff;
+  color: #0d47a1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Reset + Pagination wrapper */
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.reset-btn {
+  background-color: #0d47a1;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.reset-btn:hover {
+  background-color: #08306b; /* darker navy */
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid #0d47a1;
+  background: #ffffff;
+  color: #0d47a1;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pagination button:not(:disabled):hover {
+  background-color: #0d47a1;
+  color: white;
+}
+
+/* Pagination Info */
+.pagination-info {
+  font-size: 13px;
+  color: #555;
+}
+
+/* No Data Message */
+.no-data {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 16px;
+  color: #777;
+}
+
+/* Date Group & Entries */
+.date-group {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #ffffff; /* white */
+  border: 1px solid #0d47a1; /* dark blue border */
+}
+
+.date-group h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #0d47a1; /* dark blue */
+}
+
+.sale-entry {
+  margin-bottom: 12px;
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(120px, 1fr));
+  gap: 10px;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: all 0.2s ease;
+}
+
+.entry-row:hover {
+  background-color: #f5f7fa; /* light gray hover */
+}
+
+.entry-row span,
+.entry-row input,
+.entry-row select,
+.entry-row .entry-field {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+/* Entry Actions */
+.entry-row .entry-actions button {
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+.entry-row .entry-actions button:first-of-type {
+  background-color: #0d47a1; /* dark blue edit */
+  color: #fff;
+}
+
+.entry-row .entry-actions button:last-of-type {
+  background-color: #e63946; /* red delete */
+  color: #fff;
+}
+
+.entry-row.editing .entry-actions {
+  display: flex;
+  gap: 8px;
+  grid-column: span 6;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-actions {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .pagination {
+    margin-left: auto;
+  }
+
+  .entry-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .entry-row.editing {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .entry-row.editing .entry-actions {
+    flex-direction: column !important;
+    width: 100%;
+  }
+
+  .entry-row.editing .entry-actions button {
+    width: 100%;
+  }
+
+  .date-group {
+    padding: 10px;
+  }
+
+  .date-group h3 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .view-sales-container h2 {
+    font-size: 22px;
+  }
+
+  .entry-row span,
+  .entry-row input,
+  .entry-row select,
+  .entry-row .entry-field {
+    font-size: 12px;
+  }
+
+  .filter-group select,
+  .filter-group input[type="date"],
+  .filter-group input[type="text"] {
+    font-size: 13px;
+  }
+
+  .pagination span {
+    font-size: 13px;
+  }
+}

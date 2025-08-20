@@ -1,0 +1,109 @@
+<div class="view-sales-container">
+  <h2>{{ 'VIEW_SALES' | translate }}</h2>
+
+  <!-- Filters + Search + Pagination -->
+  <div class="filters-pagination-container">
+
+    <div class="filter-section">
+
+      <!-- Client Filter -->
+      <div class="filter-group">
+        <label for="clientSelect">{{ 'CLIENT' | translate }}</label>
+        <select id="clientSelect" [(ngModel)]="selectedClientId" (change)="filterSaleEntries()">
+          <option [ngValue]="null">{{ 'ALL_CLIENTS' | translate }}</option>
+          <option *ngFor="let client of clients" [ngValue]="client.id">{{ client.name }}</option>
+        </select>
+      </div>
+
+      <!-- Date Filters -->
+      <div class="filter-group">
+        <label for="startDate">{{ 'START_DATE' | translate }}</label>
+        <input id="startDate" type="date" [(ngModel)]="startDate" (change)="filterSaleEntries()" />
+      </div>
+
+      <div class="filter-group">
+        <label for="endDate">{{ 'END_DATE' | translate }}</label>
+        <input id="endDate" type="date" [(ngModel)]="endDate" (change)="filterSaleEntries()" />
+      </div>
+
+      <!-- Accessory Search -->
+      <div class="filter-group search-group">
+        <label for="searchText">{{ 'ACCESSORY' | translate }}</label>
+        <input
+          id="searchText"
+          type="text"
+          placeholder="{{ 'SEARCH_ACCESSORY' | translate }}"
+          [(ngModel)]="searchText"
+          (input)="filterSaleEntries()"
+        />
+      </div>
+
+      <!-- Reset + Pagination -->
+      <div class="filter-actions">
+        <button class="reset-btn" (click)="resetFilters()">{{ 'RESET' | translate }}</button>
+
+        <div class="pagination">
+          <button (click)="prevPage()" [disabled]="currentPage === 0">{{ 'PREVIOUS' | translate }}</button>
+          <span>{{ 'PAGE' | translate }} {{ currentPage + 1 }} {{ 'OF' | translate }} {{ totalPages }}</span>
+          <button (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">{{ 'NEXT' | translate }}</button>
+        </div>
+
+        <div class="pagination-info">
+          {{ salesEntries.length }} {{ 'RECORDS_ON_PAGE' | translate:{count:salesEntries.length} }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- No Data Message -->
+  <div *ngIf="Object.keys(groupedEntries).length === 0" class="no-data">
+    {{ 'NO_SALES_FOUND' | translate }}
+  </div>
+
+  <!-- Grouped Sales -->
+  <div *ngFor="let date of Object.keys(groupedEntries)">
+    <div class="date-group">
+      <h3>{{ date | date: 'fullDate' }}</h3>
+
+      <div class="sale-entry" *ngFor="let entry of groupedEntries[date]">
+
+        <!-- View Mode -->
+        <div *ngIf="!entry.isEditing" class="entry-row">
+          <div class="entry-field"><strong>{{ 'DATE_TIME' | translate }}:</strong> {{ entry.saleDateTime | date:'dd MMM yyyy, hh:mm a' }}</div>
+          <div class="entry-field"><strong>{{ 'CLIENT' | translate }}:</strong> {{ entry.clientName }}</div>
+          <div class="entry-field"><strong>{{ 'ACCESSORY' | translate }}:</strong> {{ entry.accessoryName }}</div>
+          <div class="entry-field"><strong>{{ 'TOTAL_PRICE' | translate }}:</strong> ₹{{ entry.totalPrice }}</div>
+          <div class="entry-field"><strong>{{ 'PROFIT' | translate }}:</strong> ₹{{ entry.profit }}</div>
+          <div class="entry-actions">
+            <button (click)="enableEdit(entry)">{{ 'EDIT' | translate }}</button>
+            <button (click)="deleteEntry(entry)">{{ 'DELETE' | translate }}</button>
+          </div>
+        </div>
+
+        <!-- Edit Mode -->
+        <div *ngIf="entry.isEditing" class="entry-row editing">
+          <div class="entry-field"><strong>{{ 'DATE_TIME' | translate }}:</strong> {{ entry.saleDateTime | date:'dd MMM yyyy, hh:mm a' }}</div>
+          <div class="entry-field"><strong>{{ 'CLIENT' | translate }}:</strong> {{ entry.clientName }}</div>
+          <div class="form-group">
+            <label>{{ 'ACCESSORY' | translate }}</label>
+            <input type="text" [(ngModel)]="entry.accessoryName" />
+          </div>
+          <div class="form-group">
+            <label>{{ 'TOTAL_PRICE' | translate }}</label>
+            <input type="number" [(ngModel)]="entry.totalPrice" />
+          </div>
+          <div class="form-group">
+            <label>{{ 'PROFIT' | translate }}</label>
+            <input type="number" [(ngModel)]="entry.profit" />
+          </div>
+          <div class="entry-actions">
+            <button (click)="submitEdit(entry)">{{ 'SUBMIT' | translate }}</button>
+            <button (click)="discard(entry)">{{ 'DISCARD' | translate }}</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

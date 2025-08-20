@@ -1,0 +1,186 @@
+/* Header with Add button */
+.deposit-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.deposit-header h2 {
+  color: #1976d2; /* blue heading */
+  font-size: 1.8rem;
+}
+
+.add-btn {
+  background-color: #1976d2; /* primary blue */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #125a9c; /* darker blue */
+  transform: translateY(-2px);
+}
+
+.add-btn i {
+  margin-right: 5px;
+}
+
+/* Filter section */
+.filter-section {
+  margin-bottom: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-section label {
+  font-weight: bold;
+  color: #004080; /* navy */
+}
+
+.filter-section select {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  min-width: 140px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-section select:focus {
+  border-color: #1976d2;
+  outline: none;
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
+}
+
+/* Table styles */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 400px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+table, th, td {
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+th {
+  background-color: #1976d2; /* blue header */
+  color: white;
+  font-weight: 600;
+}
+
+tbody tr {
+  background-color: #f0f7ff; /* very light blue row */
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #e3f2fd; /* soft blue highlight */
+}
+
+/* Buttons inside table */
+td button {
+  margin: 0 5px 0 0;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+td button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* Specific button colors */
+td button:first-child { /* Edit */
+  background-color: #ffa500; /* orange */
+  color: white;
+}
+
+td button:nth-child(2) { /* Delete */
+  background-color: #f44336; /* red */
+  color: white;
+}
+
+td button:nth-child(3) { /* Submit */
+  background-color: #28a745; /* green */
+  color: white;
+}
+
+td button:nth-child(4) { /* Discard */
+  background-color: #6c757d; /* grey */
+  color: white;
+}
+
+/* Inputs in table */
+td input[type="number"],
+td input[type="text"] {
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  width: 100px;
+}
+
+td input:focus {
+  border-color: #1976d2;
+  outline: none;
+  box-shadow: 0 0 4px rgba(25, 118, 210, 0.3);
+}
+
+/* Highlight row being edited */
+tr.editing-row {
+  background-color: #e8f5fe !important; /* subtle light blue */
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .deposit-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .filter-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  td input[type="number"],
+  td input[type="text"] {
+    width: 80px;
+  }
+
+  th, td {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+}

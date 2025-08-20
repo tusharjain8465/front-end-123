@@ -1,0 +1,81 @@
+<div class="container">
+    <h1 class="title">GST Invoice Generator</h1>
+
+    <!-- Shop Info -->
+    <div class="shop-box">
+        <h3>Shop Details</h3>
+        <label>Shop Name:</label>
+        <input type="text" [(ngModel)]="invoice.shop.name" (ngModelChange)="generateInvoiceNo()" />
+
+        <label>Address:</label>
+        <input type="text" [(ngModel)]="invoice.shop.address" />
+
+        <label>Phone:</label>
+        <input type="text" [(ngModel)]="invoice.shop.phone" />
+
+        <label>GSTIN:</label>
+        <input type="text" [(ngModel)]="invoice.shop.gstin" />
+    </div>
+
+    <!-- Customer Info -->
+    <div class="customer-box" [style.backgroundColor]="invoice.customerBoxColor">
+        <h3>Customer Details</h3>
+    <input type="text" placeholder="Name" [(ngModel)]="invoice.customer.name" (ngModelChange)="generateInvoiceNo()" />
+        <input type="text" placeholder="Address" [(ngModel)]="invoice.customer.address" />
+        <input type="text" placeholder="Phone" [(ngModel)]="invoice.customer.phone" />
+        <input type="text" placeholder="GSTIN" [(ngModel)]="invoice.customer.gstin" />
+    </div>
+
+    <!-- Items Table -->
+    <h3>Items</h3>
+    <table>
+        <thead [style.backgroundColor]="invoice.headerColor" style="color: white;">
+            <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>GST %</th>
+                <th>Amount</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of invoice.items; let i = index">
+                <td><input type="text" [(ngModel)]="item.description" /></td>
+                <td><input type="number" [(ngModel)]="item.qty" /></td>
+                <td><input type="number" [(ngModel)]="item.rate" /></td>
+                <td><input type="number" [(ngModel)]="item.gstPercent" /></td>
+                <td>{{ item.qty * item.rate }}</td>
+                <td><button (click)="removeItem(i)">❌</button></td>
+            </tr>
+        </tbody>
+    </table>
+    <button (click)="addItem()">+ Add Item</button>
+
+    <!-- Totals -->
+    <div class="totals">
+        <p>Subtotal: {{ calculateTotals().subTotal }}</p>
+        <p>Discount: <input type="number" [(ngModel)]="invoice.discount" /></p>
+        <p>GST: {{ calculateTotals().gst }}</p>
+        <p><b>Total Amount: {{ calculateTotals().totalAmount }}</b></p>
+    </div>
+
+    <!-- Terms -->
+    <textarea [(ngModel)]="invoice.terms" rows="3"></textarea>
+
+
+    <tr>Invoice No: {{ invoice.invoiceNo }}</tr>
+
+
+    <!-- Colors -->
+    <h3>Theme Colors</h3>
+    <label>Background:</label>
+    <input type="color" [(ngModel)]="invoice.invoiceBgColor" /> <br />
+    <label>Customer Box:</label>
+    <input type="color" [(ngModel)]="invoice.customerBoxColor" /> <br />
+    <label>Items:</label>
+    <input type="color" [(ngModel)]="invoice.headerColor" />
+
+    <br /><br />
+    <button (click)="generateInvoice()">Generate Invoice PDF</button>
+</div>

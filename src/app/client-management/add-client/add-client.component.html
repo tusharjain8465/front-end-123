@@ -1,0 +1,21 @@
+<div class="add-client-container">
+  <h2>{{ 'ADD_CLIENT' | translate }}</h2>
+  <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+    
+    <label for="clientName">{{ 'CLIENT_NAME' | translate }} *</label>
+    <input id="clientName" formControlName="clientName" type="text" />
+
+    <label for="location">{{ 'LOCATION' | translate }}</label>
+    <input id="location" formControlName="location" type="text" />
+
+    <label for="contact">{{ 'CONTACT' | translate }} *</label>
+    <input id="contact" formControlName="contact" type="text" maxlength="10" />
+    <div class="error" *ngIf="contactInvalid">{{ 'ENTER_VALID_NUMBER' | translate }}</div>
+
+    <button type="submit" [disabled]="clientForm.invalid">{{ 'SAVE' | translate }}</button>
+  </form>
+
+  <div class="toast" *ngIf="showToast">
+    {{ 'CLIENT_SAVED_SUCCESS' | translate }}
+  </div>
+</div>

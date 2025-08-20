@@ -1,0 +1,220 @@
+/* Container */
+.view-bills-container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #f7f9fc;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Filters */
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  align-items: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 150px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #1976d2;
+  font-size: 14px;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.25);
+}
+
+/* Reset button */
+.filter-actions {
+  display: flex;
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.filter-actions button {
+  padding: 8px 20px;
+  border: none;
+  background-color: #1976d2;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.15s;
+}
+
+.filter-actions button:hover {
+  background-color: #1565c0;
+  transform: translateY(-1px);
+}
+
+/* No data message */
+.no-data {
+  text-align: center;
+  color: #888;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+/* Date groups */
+.date-group {
+  margin-bottom: 25px;
+}
+
+.date-group h3 {
+  background-color: #1976d2;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+/* Bill entry */
+.bill-entry {
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background-color: #fff;
+  transition: all 0.25s ease;
+}
+
+.bill-entry:hover {
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+/* Entry rows */
+.entry-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+}
+
+.entry-row div {
+  min-width: 150px;
+  flex: 1;
+}
+
+/* Action buttons */
+.entry-actions button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-right: 6px;
+  font-weight: 600;
+  transition: background 0.25s, transform 0.15s;
+}
+
+.entry-actions button:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.entry-actions button:first-child {
+  background-color: #4caf50; /* Edit */
+  color: #fff;
+}
+
+.entry-actions button:last-child {
+  background-color: #f44336; /* Delete */
+  color: #fff;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .filters-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    width: 100%;
+  }
+
+  .filter-actions {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+    justify-content: flex-start;
+  }
+
+  .filter-actions button {
+    width: 100%;
+  }
+
+  .entry-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .entry-row div {
+    min-width: 100%;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .view-bills-container {
+    padding: 12px;
+  }
+
+  .filter-group label {
+    font-size: 13px;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    padding: 7px 9px;
+    font-size: 14px;
+  }
+
+  .filter-actions button {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .date-group h3 {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  .entry-actions button {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+}

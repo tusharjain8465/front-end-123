@@ -1,0 +1,131 @@
+/* Centered login page with image background */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;       /* full viewport height */
+  width: 100vw;        /* full viewport width */
+  background: url('/assets/loginbackground.jpg') no-repeat center center;
+  background-size: cover;  /* make image cover entire screen */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;    /* no scrollbars */
+  margin: 0;
+  padding: 0 10px;     /* small horizontal padding on mobile */
+  box-sizing: border-box;
+}
+
+/* Login form box */
+form {
+  background-color: rgba(255, 255, 255, 0.9); /* slightly transparent white for readability */
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeIn 0.6s ease-out;
+
+  max-height: 100%;    /* prevent overflow */
+  box-sizing: border-box;
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Input fields */
+input {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 10px;
+  font-size: 15px;
+  background-color: #f9fafc;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  border-color: #6a11cb;
+  background-color: #fff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(106,17,203,0.3);
+}
+
+/* Button */
+button {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(90deg, #5a0eb2, #1f5dd6);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: #bbb;
+  cursor: not-allowed;
+}
+
+/* Links */
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.links a {
+  color: #6a11cb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  color: #2575fc;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-height: 600px) {
+  form {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  input, button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .links {
+    font-size: 12px;
+  }
+}

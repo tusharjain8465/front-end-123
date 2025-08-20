@@ -1,0 +1,28 @@
+<div class="view-history-container">
+  <h2>📜 {{ 'VIEW_SALES_HISTORY' | translate }}</h2>
+
+  <div class="filter-section">
+    <label for="clientSelect">🧑‍💼 {{ 'SELECT_CLIENT' | translate }}:</label>
+    <select [(ngModel)]="selectedClient" (ngModelChange)="filterSales()" id="clientSelect">
+      <option value="">{{ 'ALL_CLIENTS' | translate }}</option>
+      <option *ngFor="let client of clients" [value]="client.id">{{ client.name }}</option>
+    </select>
+  </div>
+
+  <div class="history-list" *ngIf="groupedSales && groupedSales.length > 0; else noData">
+    <div *ngFor="let group of groupedSales" class="date-group">
+      <h3>{{ group.date | date: 'fullDate' }}</h3>
+      <div *ngFor="let sale of group.entries" class="sale-entry">
+        <div><strong>{{ 'TIME' | translate }}:</strong> {{ sale.saleDateTime | date: 'hh:mm a' }}</div>
+        <div><strong>{{ 'CLIENT' | translate }}:</strong> {{ sale.clientName }}</div>
+        <div><strong>{{ 'ACCESSORY' | translate }}:</strong> {{ sale.accessoryName }}</div>
+        <div><strong>{{ 'TOTAL_PRICE' | translate }}:</strong> ₹{{ sale.totalPrice }}</div>
+        <div><strong>{{ 'NOTE' | translate }}:</strong> {{ sale.note || '—' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noData>
+    <p class="no-data">{{ 'NO_SALES_HISTORY' | translate }}</p>
+  </ng-template>
+</div>

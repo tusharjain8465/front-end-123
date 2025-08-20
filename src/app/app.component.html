@@ -1,0 +1,25 @@
+<div class="nav-container">
+  <nav class="top-nav">
+    <a href="#" (click)="logout()">🚪 Logout</a>
+    <!-- <button (click)="downloadBackup()">Download Backup</button> -->
+
+  </nav>
+</div>
+
+
+<div class="language-selector">
+  <select #langSelect (change)="changeLanguage(langSelect.value)">
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+    <option value="gu">Gujarati</option>
+    <option value="ma">Mararthi</option>
+    <option value="pu">Punjabi</option>
+    <option value="ur">Urdu</option>
+
+
+
+
+  </select>
+</div>
+
+<router-outlet></router-outlet>

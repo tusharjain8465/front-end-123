@@ -1,0 +1,30 @@
+<div class="supplier-container">
+  <h2>{{ 'SUPPLIER_MANAGEMENT' | translate }}</h2>
+
+  <div class="icon-grid">
+    <div class="icon-card" (click)="goTo('add')">
+      <div class="icon-wrapper"><i class="fas fa-user-plus"></i></div>
+      <span>{{ 'ADD_SUPPLIER' | translate }}</span>
+    </div>
+
+    <div class="icon-card" (click)="goTo('in')">
+      <div class="icon-wrapper"><i class="fas fa-file-import"></i></div>
+      <span>{{ 'IN_BILL' | translate }}</span>
+    </div>
+
+    <div class="icon-card" (click)="goTo('out')">
+      <div class="icon-wrapper"><i class="fas fa-file-export"></i></div>
+      <span>{{ 'OUT_BILL' | translate }}</span>
+    </div>
+
+    <div class="icon-card" (click)="goTo('all')">
+      <div class="icon-wrapper"><i class="fas fa-file-invoice"></i></div>
+      <span>{{ 'ALL_BILLS' | translate }}</span>
+    </div>
+
+    <div class="icon-card" (click)="goTo('all-supplier')">
+      <div class="icon-wrapper"><i class="fas fa-users"></i></div>
+      <span>{{ 'ALL_SUPPLIERS' | translate }}</span>
+    </div>
+  </div>
+</div>

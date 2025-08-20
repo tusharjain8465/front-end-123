@@ -1,0 +1,181 @@
+/* White + Dark Blue theme */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;   /* pure white */
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #0d47a1; /* dark blue border */
+}
+
+/* Supplier Dropdown Styling */
+.filter-section select {
+    background: #ffffff;    /* white background */
+    color: #0d47a1;         /* dark blue text */
+    border: 1px solid #0d47a1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 180px;
+}
+
+.filter-section select:focus {
+    border-color: #1565c0;
+    box-shadow: 0 0 5px rgba(13, 71, 161, 0.4);
+}
+
+.filter-section select:hover {
+    background: #f5f5f5; /* subtle gray hover */
+}
+
+.order-header h2 {
+    margin: 0;
+    color: #0d47a1;  /* dark blue */
+    font-weight: bold;
+}
+
+.add-btn {
+    background: #0d47a1;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff; /* pure white */
+    border: 1px solid #ccc;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+thead {
+    background: #0d47a1; /* dark blue header */
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafafa; /* light gray alternate row */
+}
+
+/* Buttons */
+button {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.edit-btn {
+    background: #1565c0; /* medium-dark blue */
+    color: white;
+}
+
+.delete-btn {
+    background: #e53935; /* red */
+    color: white;
+}
+
+.pdf-btn {
+    background: #0d47a1; /* dark blue (instead of purple now) */
+    color: white;
+}
+
+.submit-btn {
+    background: #28a745; /* green */
+    color: white;
+}
+
+.discard-btn {
+    background: #6c757d; /* gray */
+    color: white;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-content textarea {
+    width: 100%;
+    min-height: 100px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        background: #ffffff;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px;
+    }
+
+    td:before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #0d47a1; /* dark blue */
+    }
+}

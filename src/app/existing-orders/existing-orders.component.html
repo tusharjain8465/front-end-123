@@ -1,0 +1,53 @@
+<div class="order-header">
+  <h2>📖 {{ 'EXISTING_ORDERS' | translate }}</h2>
+  <a class="add-btn" routerLink="/order">
+    <i class="fas fa-plus"></i> {{ 'ADD_ORDER' | translate }}
+  </a>
+</div>
+
+<!-- Supplier Filter -->
+<div class="filter-section">
+  <label>{{ 'FILTER_BY_SUPPLIER' | translate }}</label>
+  <select [(ngModel)]="selectedSupplier" (change)="filterBySupplier()">
+    <option [ngValue]="null">{{ 'ALL_SUPPLIERS' | translate }}</option>
+    <option *ngFor="let supplier of suppliers" [ngValue]="supplier">{{supplier}}</option>
+  </select>
+</div>
+
+<!-- Orders Table -->
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'DATE_TIME' | translate }}</th>
+        <th>{{ 'SUPPLIER' | translate }}</th>
+        <th>{{ 'NOTES' | translate }}</th>
+        <th>{{ 'ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of filteredOrders">
+        <td>{{ order.formattedDate }}</td>
+        <td>{{ order.supplier }}</td>
+        <td>{{ order.notes | truncateWords:7 }}</td>
+        <td>
+          <button class="edit-btn" (click)="openEditModal(order)">{{ 'EDIT' | translate }}</button>
+          <button class="delete-btn" (click)="deleteOrder(order)">{{ 'DELETE' | translate }}</button>
+          <button class="pdf-btn" (click)="downloadPDF(order)">{{ 'PDF' | translate }}</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal for editing notes -->
+<div class="modal" *ngIf="editingOrder">
+  <div class="modal-content">
+    <h3>{{ 'EDIT_NOTES' | translate }}</h3>
+    <textarea [(ngModel)]="tempNotes" placeholder="{{ 'ENTER_NOTES' | translate }}"></textarea>
+    <div class="modal-actions">
+      <button class="submit-btn" (click)="submitEdit()">{{ 'SAVE' | translate }}</button>
+      <button class="discard-btn" (click)="closeModal()">{{ 'CANCEL' | translate }}</button>
+    </div>
+  </div>
+</div>

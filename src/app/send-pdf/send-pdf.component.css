@@ -1,0 +1,153 @@
+/* Container styling */
+.send-pdf-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 25px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.85)); /* white + light blue tint */
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  font-family: 'Segoe UI', sans-serif;
+  transition: transform 0.2s ease-in-out;
+}
+
+.send-pdf-container:hover {
+  transform: translateY(-3px);
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1565c0; /* Dark blue */
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 0.5px;
+}
+
+/* Form layout */
+.pdf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #0d47a1; /* Blue label */
+}
+
+/* Inputs & Selects */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #90caf9; /* light blue */
+  font-size: 15px;
+  outline: none;
+  background: #f1f8ff; /* subtle light blue */
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #1976d2; /* Blue focus */
+  box-shadow: 0 0 5px rgba(25, 118, 210, 0.4);
+}
+
+/* Buttons */
+button[type="submit"],
+.download-btn-container button {
+  background: linear-gradient(90deg, #1976d2, #1565c0);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover,
+.download-btn-container button:hover {
+  background: linear-gradient(90deg, #1565c0, #0d47a1);
+  transform: translateY(-2px);
+}
+
+/* WhatsApp button style (keep green for brand) */
+.whatsapp-btn {
+  background: linear-gradient(90deg, #25D366, #128C7E);
+}
+
+.whatsapp-btn:hover {
+  background: linear-gradient(90deg, #1ebd5b, #0d6d63);
+}
+
+/* Toast message */
+.toast {
+  text-align: center;
+  margin-top: 10px;
+  color: #1565c0; /* Blue success text */
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* PDF Preview */
+.preview {
+  margin-top: 25px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ccc;
+}
+
+.preview h3 {
+  text-align: center;
+  margin-bottom: 12px;
+  color: #1976d2;
+}
+
+/* Buttons container */
+.download-btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .send-pdf-container {
+    margin: 15px;
+    padding: 18px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .pdf-form {
+    gap: 14px;
+  }
+
+  input,
+  select,
+  button {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .download-btn-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,15 @@
+<div class="client-management-container">
+  <h2>{{ 'CLIENT_MANAGEMENT' | translate }}</h2>
+
+  <div class="button-card-wrapper">
+    <div class="card-button" (click)="navigateToAddClient()">
+      <i class="fas fa-user-plus"></i>
+      <span>{{ 'ADD_CLIENT' | translate }}</span>
+    </div>
+
+    <div class="card-button" (click)="navigateToExistingClients()">
+      <i class="fas fa-users"></i>
+      <span>{{ 'EXISTING_CLIENTS' | translate }}</span>
+    </div>
+  </div>
+</div>

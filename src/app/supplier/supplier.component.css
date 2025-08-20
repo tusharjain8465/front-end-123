@@ -1,0 +1,112 @@
+/* ===== Supplier Container ===== */
+.supplier-container {
+  text-align: center;
+  padding: 24px 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f9fafb; /* light gray background */
+  min-height: 100vh;
+}
+
+.supplier-container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #1e293b; /* slate-800 */
+  letter-spacing: 0.5px;
+}
+
+/* ===== Grid Layout ===== */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+/* ===== Card Style ===== */
+.icon-card {
+  padding: 24px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #e5e7eb;
+}
+
+/* Circle logo background */
+.icon-card .icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #2563eb); /* blue gradient */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.icon-card i {
+  font-size: 28px;
+  color: #ffffff; /* icon in white */
+  transition: transform 0.3s ease;
+}
+
+.icon-card span {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #334155;
+}
+
+/* Hover effects */
+.icon-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.icon-card:hover .icon-wrapper {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  transform: rotate(6deg);
+}
+
+.icon-card:hover i {
+  transform: scale(1.1);
+}
+
+/* ===== Mobile Adjustments ===== */
+@media (max-width: 600px) {
+  .supplier-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .icon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+  }
+
+  .icon-card {
+    padding: 18px 12px;
+    border-radius: 16px;
+  }
+
+  .icon-card .icon-wrapper {
+    width: 52px;
+    height: 52px;
+  }
+
+  .icon-card i {
+    font-size: 24px;
+  }
+
+  .icon-card span {
+    font-size: 0.9rem;
+  }
+}

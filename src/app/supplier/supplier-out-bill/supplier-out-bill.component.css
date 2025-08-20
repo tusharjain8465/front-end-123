@@ -1,0 +1,148 @@
+.out-bill-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: #ffffff; /* clean white background */
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.out-bill-container h2 {
+  text-align: center;
+  color: #1976d2; /* blue heading */
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #0d47a1; /* darker blue label */
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #90caf9; /* light blue border */
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+  background: #e3f2fd; /* light blue input background */
+  color: #0d47a1;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 6px rgba(25, 118, 210, 0.4);
+}
+
+.preview-container {
+  margin-top: 12px;
+  background-color: #e3f2fd;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px dashed #90caf9;
+  transition: background 0.3s;
+}
+
+.preview-container:hover {
+  background-color: #dbeafe;
+}
+
+.preview-container h4 {
+  margin: 0 0 6px 0;
+  color: #1976d2;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.preview-container ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.preview-container li {
+  font-size: 14px;
+  color: #0d47a1;
+  margin-bottom: 4px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px 0;
+  background-color: #1976d2; /* blue button */
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #1565c0;
+  transform: translateY(-1px) scale(1.02);
+}
+
+button[disabled] {
+  background-color: #90caf9;
+  cursor: not-allowed;
+}
+
+/* ================== Mobile Responsive ================== */
+@media (max-width: 768px) {
+  .out-bill-container {
+    padding: 20px;
+    margin: 15px;
+  }
+
+  .out-bill-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  button[type="submit"] {
+    font-size: 15px;
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .out-bill-container {
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .out-bill-container h2 {
+    font-size: 1.3rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    font-size: 12px;
+    padding: 7px;
+  }
+
+  button[type="submit"] {
+    font-size: 14px;
+    padding: 9px 0;
+  }
+}

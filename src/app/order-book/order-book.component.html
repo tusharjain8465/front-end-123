@@ -1,0 +1,48 @@
+<div class="order-book-container">
+  <h2>📖 {{ 'ORDER_BOOK' | translate }}</h2>
+
+  <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+
+    <!-- Date -->
+    <div class="form-group">
+      <label for="date">{{ 'DATE_TIME' | translate }} (IST):</label>
+      <input id="date" type="datetime-local" formControlName="date" />
+      <small *ngIf="orderForm.controls.date.touched && orderForm.controls.date.invalid">
+        {{ 'DATE_REQUIRED' | translate }}
+      </small>
+    </div>
+
+    <!-- Supplier Dropdown -->
+    <div class="form-group">
+      <label for="supplier">{{ 'SUPPLIER' | translate }}:</label>
+      <select id="supplier" formControlName="supplier">
+        <option value="">{{ 'SELECT_SUPPLIER' | translate }}</option>
+        <option *ngFor="let supplier of suppliers" [value]="supplier.name">{{ supplier.name }}</option>
+      </select>
+      <small *ngIf="orderForm.controls.supplier.touched && orderForm.controls.supplier.invalid">
+        {{ 'SUPPLIER_REQUIRED' | translate }}
+      </small>
+    </div>
+
+    <!-- Notes -->
+    <div class="form-group">
+      <label for="notes">{{ 'NOTES' | translate }}:</label>
+      <textarea id="notes" formControlName="notes" placeholder="{{ 'ENTER_ORDER_NOTES' | translate }}"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="orderForm.invalid || submitting">
+      {{ submitting ? ('SUBMITTING' | translate) : ('SUBMIT' | translate) }}
+    </button>
+
+    <!-- After Submit -->
+    <div *ngIf="submitted" class="after-submit">
+      <button type="button" (click)="editOrder()">{{ 'EDIT' | translate }}</button>
+      <button type="button" (click)="generatePdf()">{{ 'DOWNLOAD_PDF' | translate }}</button>
+    </div>
+
+    <!-- Success message -->
+    <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
+
+  </form>
+</div>

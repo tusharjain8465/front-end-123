@@ -1,0 +1,59 @@
+<div class="out-bill-container">
+  <h2>{{ 'OUT_BILL_TITLE' | translate }}</h2>
+
+  <form [formGroup]="outBillForm" (ngSubmit)="onSubmit()">
+
+    <!-- Date -->
+    <div class="form-group">
+      <label for="date">{{ 'DATE_TIME_IST' | translate }}</label>
+      <input id="date" type="datetime-local" formControlName="date" />
+      <small *ngIf="outBillForm.controls.date.touched && outBillForm.controls.date.invalid">
+        {{ 'DATE_REQUIRED' | translate }}
+      </small>
+    </div>
+
+    <!-- Supplier Dropdown -->
+    <div class="form-group">
+      <label for="supplier">{{ 'SUPPLIER' | translate }}</label>
+      <select id="supplier" formControlName="supplier">
+        <option value="">{{ 'SELECT_SUPPLIER' | translate }}</option>
+        <option *ngFor="let supplier of suppliers" [value]="supplier.name">{{ supplier.name }}</option>
+      </select>
+      <small *ngIf="outBillForm.controls.supplier.touched && outBillForm.controls.supplier.invalid">
+        {{ 'SUPPLIER_REQUIRED' | translate }}
+      </small>
+    </div>
+
+    <!-- Amount -->
+    <div class="form-group">
+      <label for="amount">{{ 'PAID_AMOUNT' | translate }}</label>
+      <input id="amount" type="number" formControlName="amount" placeholder="{{ 'ENTER_AMOUNT' | translate }}" />
+      <small *ngIf="outBillForm.controls.amount.touched && outBillForm.controls.amount.invalid">
+        {{ 'ENTER_VALID_AMOUNT' | translate }}
+      </small>
+    </div>
+
+    <!-- File Upload -->
+    <div class="form-group">
+      <label for="files">{{ 'UPLOAD_BILLS' | translate }}</label>
+      <input id="files" type="file" (change)="onFileSelected($event)" multiple accept="image/*,application/pdf" />
+    </div>
+
+    <!-- Preview uploaded files -->
+    <div class="preview-container" *ngIf="selectedFiles.length > 0">
+      <h4>{{ 'SELECTED_FILES' | translate }}</h4>
+      <ul>
+        <li *ngFor="let file of selectedFiles">{{ file.name }}</li>
+      </ul>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="outBillForm.invalid || submitting">
+      {{ submitting ? ('SUBMITTING' | translate) : ('SUBMIT' | translate) }}
+    </button>
+
+    <!-- Success message -->
+    <p class="success" *ngIf="successMsg">{{ successMsg }}</p>
+
+  </form>
+</div>
